@@ -2,9 +2,36 @@
 
 **把技术报告写成一篇有明确研究判断的论文。** 面向机器学习研究者的 Codex Skill。用中文讨论研究动机、检验已有分析，主线确认后写英文论文，并逐句解释写作选择。
 
+[改稿手册 · 36 个问题与英文改写](lab-paper-writer/library/references/editing.md) · [下载离线改稿手册](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-editing.html) · [按场景选指令](docs/usage.md#拿到一段初稿怎么改)
+
 [22 篇论文与逐句精读](lab-paper-writer/library/README.md) · [逐篇查看 PDF](lab-paper-writer/library/papers/README.md) · [完整 Skill 与离线精读室](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/lab-paper-writer.zip) · [打包下载 22 篇 PDF](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/group-papers.zip)
 
 [使用教程](docs/usage.md) · [项目模板](project-template/) · [在线查看 Skill](lab-paper-writer/SKILL.md) · [虚构练习](examples/annotation/) · [下载](https://github.com/FqWan24/lab-paper-writer/releases/latest) · [许可与材料说明](lab-paper-writer/library/NOTICE.md)
+
+## 一句话能说清，为什么写了三句？
+
+> We kept the training pairs fixed. We reversed their presentation order. Fusion accuracy fell below that obtained with a random ordering.
+
+这三句只描述一次比较。让读者一眼看到**固定什么、改变什么、与谁比、结果怎样**。
+
+> With the training pairs fixed, reversing their presentation order lowered fusion accuracy below the random-order baseline.
+
+反过来，如果下一句告诉读者“联合准确率提高时，两种模态单独预测的准确率都没提高”，这句就值得保留。删掉它，读者会错过对涨幅最直接的一种解释为何站不住。以上为教学改写，可对读 [BSS 的句子密度](lab-paper-writer/library/references/voice.md#怎样仿写句子的信息密度)和 [TCMax 的主表](lab-paper-writer/library/references/experiments/09.md)。
+
+想看一整段怎样取舍，可以跟着[七句改成三句的练习](docs/usage.md#实战演练--七句怎样改成三句)试一遍。在[改稿手册](lab-paper-writer/library/references/editing.md)里按症状找例子，或把原段附在这条指令后面。
+
+```text
+$lab-paper-writer
+这段写得太碎。先交一段可替换的英文，再按原句编号说明哪些能合，
+哪些该删，哪一句看似多余却必须留。保留参照、条件、时点和反例。
+```
+
+| 你遇到的情况 | 手册里的例子 |
+|---|---|
+| 想把英文写得更紧凑 | [三句合一句](lab-paper-writer/library/references/editing.md#q01) · [六个动作压成三句](lab-paper-writer/library/references/editing.md#q04) · [短句为什么要留](lab-paper-writer/library/references/editing.md#q06) |
+| 段落散，转折套在别人的论文上也成立 | [短段合并](lab-paper-writer/library/references/editing.md#q10) · [However 怎么落到后果](lab-paper-writer/library/references/editing.md#q15) · [区分两篇的卖点](lab-paper-writer/library/references/editing.md#q17) |
+| 摘要、综述或方法读起来像清单 | [摘要中的发现](lab-paper-writer/library/references/editing.md#q19) · [一句写清代表作](lab-paper-writer/library/references/editing.md#q22) · [两部分方法怎么衔接](lab-paper-writer/library/references/editing.md#q27) |
+| 实验只报涨幅，结论经不起追问 | [读数能排除什么](lab-paper-writer/library/references/editing.md#q31) · [消融换了基线](lab-paper-writer/library/references/editing.md#q33) · [可视化能说明什么](lab-paper-writer/library/references/editing.md#q34) |
 
 ## 先跟着组里的论文读一遍
 

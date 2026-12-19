@@ -2,6 +2,8 @@
 
 [返回仓库首页](../README.md) · [模板](../project-template/) · [虚构示例](../examples/annotation/) · [22 篇论文与讲义](../lab-paper-writer/library/README.md) · [阅读完整 Skill](../lab-paper-writer/SKILL.md)
 
+[按症状改稿](#拿到一段初稿怎么改) · [36 个常见问题与英文改写](../lab-paper-writer/library/references/editing.md) · [离线查找并复制提问](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-editing.html)
+
 ## 1　安装和检查
 
 在 Codex 中可以通过对话安装。安装目标是仓库内部含 `SKILL.md` 的 `lab-paper-writer/` 文件夹。复制整个仓库到技能目录会多出一层。
@@ -155,6 +157,69 @@ $lab-paper-writer
 ```
 
 只要英文时补一句“只交成稿，必要的待核事实另列”。想自己练习时补一句“先遮住关键句，给我前后文和证据，等我试写”。
+
+### 拿到一段初稿怎么改
+
+**只觉得读不顺**，先让 Skill 定位。**已经知道具体问题**，打开[手册](../lab-paper-writer/library/references/editing.md)，按下表挑一条，直接复制“这样问”。完整包解压后，在 `lab-paper-writer/library/index.html` 点“改稿手册”，也可以单独下载 `paper-editing.html`，用浏览器打开。离线页面只负责查例子与复制指令。把稿件贴在自己的 Codex 对话里。
+
+| 遇到的问题 | 先看 | 随原稿给什么 |
+|---|---|---|
+| 句子又碎又长，想合句但怕丢信息 | [01–06 句子与信息密度](../lab-paper-writer/library/references/editing.md#q01) | 要改的原段，必要时加一句段落目标 |
+| 连接词很多却读不顺，段落像提纲 | [07–12 衔接与段落](../lab-paper-writer/library/references/editing.md#q07) | 上一段末句、本段、下一段开头 |
+| 第二段没串起路线，第三段没有发现 | [13–18 选题与引言](../lab-paper-writer/library/references/editing.md#q13) | 领域目标、近邻方法、关键对照及条件 |
+| 摘要超字数，综述变成方法名清单 | [19–24 摘要与相关工作](../lab-paper-writer/library/references/editing.md#q19) | 摘要字数限制，或引言第二段和原作出处 |
+| 方法堆模块，公式与符号讲不清 | [25–30 方法与公式](../lab-paper-writer/library/references/editing.md#q25) | 前文的问题、当前公式、前后定义和关键伪代码 |
+| 主表只报涨点，消融与可视化过度解读 | [31–36 实验与证据](../lab-paper-writer/library/references/editing.md#q31) | 表头、对照行、评价单位、重复次数和图注 |
+
+**想看作者如何取舍**，直接给一段原稿，不必先给整篇论文。
+
+```text
+$lab-paper-writer
+这段原稿有些句子本来可以一句讲完。只改本段，先给能直接替换的英文。
+附一份原句到新句的对应，指出合、删、分、留、移、补的理由。
+逐项检查原稿的比较对象、条件、范围、方向、先后顺序和引文。
+如果有句子需要补证据，先把能写的部分改好，待核项单列。
+```
+
+**想先自己学会改**，换一种用法。
+
+```text
+$lab-paper-writer
+请从这段里挑两处，一处值得合成一句，一处有理由保留句界。
+若找不到两种情况就只挑真实存在的。先给我上下文，暂时别给答案。
+等我试写后，用证据说明我改掉了哪些冗余，又漏掉了什么。
+```
+
+### 实战演练 · 七句怎样改成三句
+
+**已知条件**　两种打分规则共用同一个冻结分类器，同一测试集，各自保留 80% 的预测。未做显著性检验。这是虚构练习。
+
+**学生原稿**
+
+> We used the same evaluation set. We fixed coverage at 80%. The baseline error rate among retained predictions was 8%. Our scoring rule reduced this error rate to 6%. This is an effective method. The accuracy on the full set remained unchanged. The improvement therefore demonstrates that our classifier became more accurate.
+
+**可替换段落**
+
+> On the same evaluation set, both scoring rules retained 80% of the predictions from a single frozen classifier. Among the retained predictions, the error rate fell from 8% under the baseline rule to 6% under ours. Accuracy on the full evaluation set remained unchanged.
+
+| 原稿 | 决定 | 读者从这里知道了什么 |
+|---|---|---|
+| 第 1、2 句 | 合成第 1 句，补入已知的冻结条件 | 同一批预测、相同保留比例。两种规则选中的具体样本可以不同。 |
+| 第 3、4 句 | 合成第 2 句 | 在各自保留的预测中，错误率相差 2 个百分点，参照与方向完整。 |
+| 第 5 句 | 删除 | “方法有效”只重复评价。 |
+| 第 6 句 | 独立保留为第 3 句 | 分母切换成全测试集。这句防止把筛选收益误读成整体分类能力提高。 |
+| 第 7 句 | 撤回结论 | 与全测试集准确率不变直接矛盾。给它加上 may 也修不好。 |
+
+**下一次自己试**　如果把 80% 改成两条规则分别保留 80% 和 60%，还能沿用第一句吗？先写出自己的答案，再看下方说明。
+
+<details>
+<summary>展开核对</summary>
+
+第一句要分别报出覆盖率，第二句不能把差异全归给打分规则。保留更少的预测本身就可能降低错误率。公平比较需要同一覆盖率下的读数。在拿到之前，只报告各自条件和观察值。
+
+</details>
+
+**第一次改坏了怎么办？** 在原对话里指出具体偏差。比如“原第 4 句说的是相对各自独训的降幅，你改成了两组的绝对差。恢复各自参照，再查摘要与图注是否有同样问题。”更多追问见[手册开头](../lab-paper-writer/library/references/editing.md#自己验收改稿)。如果只想检查措辞，明确写“保持研究判断不变，逻辑或证据问题请在稿外指出”。
 
 ## 6　换对话或有新实验怎么办
 

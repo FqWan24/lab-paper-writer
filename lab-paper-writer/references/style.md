@@ -1,6 +1,6 @@
 # 英文写作的尺度与节奏
 
-[回到流程](../SKILL.md) · [逐句改稿](revision.md)
+[回到流程](../SKILL.md) · [逐句改稿](revision.md) · [什么时候合句、分句或补句](../library/references/editing.md)
 
 保持任务范围和句间逻辑，比复用某个句型更重要。下面的统计来自构建这套写作方法时对 22 篇英文稿件的内部整理，只用于描述写作样本。可以从[逐篇索引](../library/README.md)回到原稿与讲义，结合[逐篇语言统计](../library/references/voice.md)对照阅读。
 

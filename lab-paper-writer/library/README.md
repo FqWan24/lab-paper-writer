@@ -1,10 +1,10 @@
 # 组内论文精读 · 22 篇
 
-[返回 Skill](../SKILL.md) · [完整写作指南](guide.md) · [按写作困难选文](references/close-reading.md) · [论文目录与版本说明](papers/README.md) · [材料使用说明](NOTICE.md)
+[改稿手册 · 36 个常见问题](references/editing.md) · [返回 Skill](../SKILL.md) · [完整写作指南](guide.md) · [按写作困难选文](references/close-reading.md) · [论文目录与版本说明](papers/README.md) · [材料使用说明](NOTICE.md)
 
 **在 GitHub 直接阅读**　点论文名打开 PDF，点同一行的章节读逐句讲义。各篇的句位编号与离线阅读器一致。关键论断与公式以论文原页为准。
 
-**在电脑里对读和练习**　[下载完整 Skill](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/lab-paper-writer.zip)，先解压，在浏览器打开 `lab-paper-writer/library/index.html`。可搜索标题和判断、按领域筛选、切换论文、对照原图、练习删句与续写。GitHub 的 HTML 文件页只显示源码。离线页面在本机运行，练习记录请在关闭前导出。
+**在电脑里对读和练习**　[下载完整 Skill](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/lab-paper-writer.zip)，先解压，在浏览器打开 `lab-paper-writer/library/index.html`。可搜索标题和判断、按领域筛选、切换论文、对照原图、练习删句与续写。从顶部的“改稿手册”可按症状查找英文对照并复制提问。GitHub 的 HTML 文件页只显示源码。离线页面在本机运行，练习记录请在关闭前导出。
 
 ## 先根据问题选两篇
 
