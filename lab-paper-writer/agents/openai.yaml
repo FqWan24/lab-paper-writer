@@ -1,4 +1,4 @@
 interface:
-  display_name: "Lab Paper Writer · 论文构思与写作"
-  short_description: "从技术报告构思论文、检验已有分析、设计动机实验，结合 22 篇论文逐句带练"
-  default_prompt: "$lab-paper-writer 请先独立理解技术报告、方法和实验，调研领域原作，挖掘 insight 并设计动机实验，再批判性审视已有分析。允许推翻旧主线，推荐最有说服力的故事并解释原因。目前只讨论第一阶段，不写论文。"
+  display_name: "Lab Paper Writer · 论文写作与逐句修改"
+  short_description: "从技术报告构思英文论文，按指定章节写作，逐句确认并整合修改"
+  default_prompt: "$lab-paper-writer 请先独立分析本项目的技术报告、方法和实验，检验已有分析并设计动机实验。先用中文讨论主线，等我确认后再写。"

@@ -1,7 +1,0 @@
-split,selection,annotation_budget,selected_tail,covered_clusters,accuracy_percent
-A,entropy,40,12,19,71.0
-A,cluster_then_entropy,40,10,40,75.0
-B,entropy,40,10,21,68.0
-B,cluster_then_entropy,40,12,40,71.0
-C,entropy,40,8,27,77.0
-C,cluster_then_entropy,40,8,40,76.0

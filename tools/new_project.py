@@ -42,7 +42,7 @@ def main() -> None:
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(f"模板已复制到 {dest}")
-    print("填写技术报告.md，在新目录打开 Codex。先复制 README.md 的第一条消息，讨论确定主线后再发第二条。")
+    print("在 Codex 打开新目录，按 README.md 写新稿或修改现有段落。")
 
 
 if __name__ == "__main__":
