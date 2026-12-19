@@ -26,3 +26,7 @@ Thumbs.db
 !/project-template/实验结果/README.md
 /project-template/方法代码/*
 !/project-template/方法代码/README.md
+
+# Only the curated reading library contains distributed papers and page images.
+!/lab-paper-writer/library/papers/*.pdf
+!/lab-paper-writer/library/assets/*-pages/*.webp

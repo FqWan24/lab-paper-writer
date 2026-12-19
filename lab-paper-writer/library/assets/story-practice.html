@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>把 However 写到位 · 课题组论文练习</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f36;--muted:#53696a;--teal:#006b60;--line:#d6dfd9;--bg:#f5f5ef;--light:#e8f2ed;--paper:#fffefa}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei UI","PingFang SC",sans-serif}
+body,button,textarea{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1190px;padding:26px 38px 36px;margin:auto}
+header,footer,.between,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{font-size:14px;font-weight:700;letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.brand svg{color:var(--teal)}
+button{color:inherit;background:transparent;cursor:pointer;border:1px solid var(--line);font-size:14px;font-weight:600;padding:9px 16px;line-height:1.55;border-radius:8px}
+button:hover{border-color:var(--teal);color:var(--teal)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e29b42;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-family:Georgia,'Noto Serif SC','SimSun',serif;font-size:clamp(32px,4.5vw,49px);letter-spacing:-.025em;line-height:1.35}
+i{font-family:Georgia,serif;color:var(--teal)}
+.lead{padding:24px 0 20px}
+.lead p{color:var(--muted);font-size:15px;margin-top:7px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #cdd7d2;border-radius:10px;overflow:hidden;background:var(--paper)}
+nav button{text-align:left;border:0;border-radius:0;display:flex;align-items:center;gap:13px;padding:13px 17px;font-size:15px;min-width:0}
+nav button+button{border-left:1px solid var(--line)}
+nav button:focus-visible{outline-offset:-4px}
+nav button[aria-current=step]{color:white;background:var(--ink)}
+nav button span{color:var(--teal);font:600 13px Consolas,monospace}
+nav button[aria-current=step] span{color:#9ee4ca}
+nav button.written:after{content:'✓';margin-left:auto}
+.spread{display:grid;grid-template-columns:.94fr 1.06fr;gap:26px;padding:24px 0}
+article{padding:12px 9px 0 0}
+.eyebrow{font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.07em}
+h2{margin:12px 0 6px;font-size:clamp(21px,2.2vw,27px);line-height:1.48}
+small,.note,footer{color:var(--muted);font-size:13px}
+.facts{margin:14px 0 18px}
+.facts p+p{margin-top:12px}
+.task{border-left:3px solid var(--teal);padding:10px 16px;background:#e6eee8;font-size:15px}
+.task strong{display:block;font-size:13px;color:var(--teal);margin-bottom:2px}
+.pad,.compare{border-radius:13px;background:var(--paper);border:1px solid var(--line);padding:22px 24px}
+.pad{box-shadow:0 4px 16px #34432c05;align-self:start}
+label[for]{font-size:17px;font-weight:bold}
+textarea{display:block;font-size:16px;line-height:1.85;width:100%;border-radius:8px;padding:14px 16px;border:1px solid #c9d5cf;color:var(--ink);background:#fff;resize:vertical;min-height:135px;margin:12px 0}
+textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+textarea::placeholder{color:#74837f}
+details{font-size:15px;margin:12px 0 18px}
+summary{font-weight:600;color:var(--teal);cursor:pointer}
+details p{margin-top:8px;padding:10px 12px;background:var(--light);border-radius:6px}
+.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover{background:#004e48;color:white}
+.actions{justify-content:flex-start;gap:10px}
+.pair{margin:15px 0;padding-top:15px;border-top:1px solid var(--line)}
+.reviewgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin:15px 0 18px}
+h3{font-size:16px;margin-bottom:6px}
+.sample{padding:16px 18px;background:#ecf4ee;border-radius:8px;font-size:16px}
+.compare p{font-size:15px}
+.compare p+p{margin-top:10px}
+.checks{display:flex;flex-wrap:wrap;gap:9px 24px;margin-bottom:20px;font-size:14px}
+.checks label{cursor:pointer}
+input{accent-color:var(--teal);width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px}
+footer{padding:17px 0 0;margin-top:4px;border-top:1px solid var(--line)}
+code{font:14px Consolas,monospace}
+[hidden]{display:none!important}
+@media(max-width:800px){main{padding:16px 18px}.spread,.reviewgrid{grid-template-columns:1fr;gap:18px}.spread{padding:13px 0 18px}article{padding-right:0}.pad,.compare{padding:18px}nav{grid-template-columns:1fr 1fr}nav button{font-size:14px;gap:8px;padding:11px 12px}nav button:nth-child(2n+1){border-left:0}nav button:nth-child(n+3){border-top:1px solid var(--line)}header button{font-size:13px;padding:7px 10px}.brand{font-size:13px}.lead{padding:18px 0}.compare>.between{align-items:start}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" width="31" height="31" stroke="currentColor" fill="none" stroke-width="2.4"><path d="M4 8h12l4 4 4-4h12v23H24l-4 4-4-4H4zM20 12v23M8 15h7m-7 6h7m10-6h7m-7 6h7"/></svg>课题组论文写作练习</div>
+<button id="save">导出练习记录 ↓</button>
+</header>
+<div class="lead"><h1>把 <i>However</i> 写到位</h1>
+<p>先写自己的判断，再看另一种讲法。每题约五分钟，中文即可。能说清取舍，就不必和范文写得一样。</p></div>
+<nav id="tabs" aria-label="切换练习"></nav>
+<div class="spread">
+<article aria-live="polite">
+<div class="eyebrow" id="unit"></div>
+<h2 id="title"></h2><small id="source"></small>
+<div class="facts" id="facts"></div>
+<div class="task"><strong>这一题，请你来写</strong><p id="ask"></p></div>
+</article>
+<section class="pad" aria-label="我的练笔">
+<div class="between"><label for="first">我的第一稿</label><small id="count"></small></div>
+<textarea id="first" rows="5" placeholder="把自己最想说的那两三句话写下来。"></textarea>
+<details id="clue"><summary>给我一点提示</summary><p id="hint"></p></details>
+<div class="actions"><button id="challenge" aria-expanded="false" aria-controls="rival">看审稿人的质疑</button><button id="show" aria-expanded="false" aria-controls="compare" class="primary">展开参考与改写 ↓</button></div>
+<div id="rival" class="pair" hidden><h3>换个角度想</h3><p id="challengeText"></p><small>这是本题预设的质疑，和你的判断对照着读。</small></div>
+</section></div>
+<section id="compare" class="compare" hidden>
+<div class="between"><h2 tabindex="-1" id="compareTitle">回到自己的句子</h2><span class="eyebrow" id="ref"></span></div>
+<div class="reviewgrid">
+<div><h3>一种写法</h3><div id="sample" class="sample"></div></div>
+<div><h3>这一步为什么有用</h3><p id="why"></p><p id="limit"></p></div>
+</div>
+<label for="revise">再写一次</label>
+<textarea rows="3" id="revise" placeholder="保留自己最好的判断，只改最需要的一处。"></textarea>
+<div class="checks" id="checks"></div>
+<div class="between"><small>勾选用于自查。前三题根据组内材料改写，示范句均为新写。</small><button id="next" class="primary">下一题 →</button></div>
+</section>
+<footer><a href="../index.html" style="color:inherit">返回论文目录</a><div>只在本页保留输入，刷新前请导出。把记录交给 <code>$lab-paper-writer</code> 可逐句点评。</div><span role="status" id="state"></span></footer>
+</main>
+<script>
+const lessons=[
+  {
+    "tab": "找准主语",
+    "unit": "01 / 从共同操作写起",
+    "title": "同一张图里，谁还没有被照顾到？",
+    "source": "组内材料改写 · 多标签识别",
+    "facts": [
+      "面对一张无标签的测试图像，有的方法更新提示，有的方法沿用历史预测。这里考虑其中都会进一步提高最高分标签置信度的做法。",
+      "在单标签识别里，这样做有明确目的。一张桌面照片里同时有键盘、鼠标和手机。更新后，原本得分最高的键盘分数上升，鼠标和手机的分数却下降。不同照片的正确标签数也不同。"
+    ],
+    "ask": "写两句中文。第一句让读者认同已有做法，第二句直接点明已经观察到的反差。先别提你的算法。",
+    "hint": "把“现有方法效果不好”里的主语换成一个具体动作。把“效果”换成图中分数下降的对象。",
+    "rival": "有人说，每张图固定提高前五名的置信度就行。如果要回应他，你的转折还需要哪个条件？",
+    "sample": "一张图只有一个正确标签时，进一步提高最可信类别的分数有助于突出这个判断。然而，在这张多标签图像上，进一步提高键盘的分数时，同样正确的鼠标和手机的分数反而下降。",
+    "why": "保留了“最高分标签猜对”这个有利条件，问题才落到其他正类上。再补一句“不同图像包含的正类数并不固定”，才能解释为什么统一保护前五名也有代价。",
+    "limit": "“有多个正确答案”只能推到保护多类。“数量随图像变化”才进一步支持估计正类数量。具体怎样估计需要另讲。",
+    "ref": "BEM · 图 1 与引言",
+    "checks": [
+      "前后两句指向同一个更新动作",
+      "说清哪一个判断受损",
+      "能解释为什么固定前五名不够"
+    ]
+  },
+  {
+    "tab": "改变视角",
+    "unit": "02 / 从同一主题找不同问题",
+    "title": "还是低熵预测，这次问题发生在哪一步？",
+    "source": "组内材料改写 · 测试时适应",
+    "facts": [
+      "一张测试图会生成多个裁剪视图。甲方法用筛出的视图调提示，乙方法直接把筛出的视图拿去投票。两者都优先保留低熵视图。",
+      "模型对某些类别特别自信。部分视图即使没有可靠线索，也可能因为偏向这些类别而得到低熵。最终的类别分数还可以再校正。"
+    ],
+    "ask": "写出第二段末句和第三段的转折。让读者理解为什么最后才校正分数可能太晚。",
+    "hint": "将裁剪、筛选、聚合、校正写在一行。给被丢掉的视图画个叉。后面哪一步能把它放回来？",
+    "rival": "上一题也讨论类别置信度。若把上一题的转折照搬过来，读者会被引向另一种什么设计？",
+    "sample": "两条路线对是否更新提示做出了不同选择，却都依据预测熵决定哪些视图能够参与下一步。类别偏差一旦改变这些视图的入选次序，最终分数即使得到校正，被筛掉的视图也已无法参与预测。",
+    "why": "先把后续差异写清，共用的筛选环节才突出。把偏差的后果从“分数不准”追到“哪些证据留下”，干预时点自然提前。",
+    "limit": "上一题会引出保护多少个正类。这一题即使只有一个正确类别也成立。它能说明需要检查筛选标准，尚未规定用哪一个熵函数。",
+    "ref": "ADTE · 图 1 与引言",
+    "checks": [
+      "上一段肯定了方法共有的价值",
+      "能指出证据在哪一步丢失",
+      "解释了为什么只改最后的分数太晚"
+    ]
+  },
+  {
+    "tab": "反驳自己",
+    "unit": "03 / 让两种解释正面竞争",
+    "title": "两个 0.2，究竟让你发现了什么？",
+    "source": "组内材料改写 · 多模态联合训练",
+    "facts": [
+      "训练音视频分类器时，视频支路的设置相同。音频支路有两种调节方式，前向计算都保留完整网络。",
+      "甲让每个参数的梯度乘以 0.2，乙均匀随机选出两成参数按原步幅更新。一次对照中，甲的联合准确率为 66.13%，乙为 68.96%。后续方法还会学习选哪些参数。"
+    ],
+    "ask": "先写两种可能的卖点。选一条，写出能从现有结果推出的判断，再指出仍缺哪一步。",
+    "hint": "把乙里的“均匀随机”圈起来。这个对照已经用到了后续方法的学习式选择吗？",
+    "rival": "如果最终的学习式选择没有超过随机选择，你现在写下的哪个判断还成立？",
+    "sample": "同一个调节系数既可以控制每个参数走多远，也可以控制本次有多少参数参与更新。这里随机选出两成参数的方案已经优于统一缩小步幅，说明更新范围本身值得研究。确定了更新多少之后，才轮到选择谁。",
+    "why": "数字用来辨别“步幅”和“覆盖范围”这两个不同决定。若先把“找出最有价值的参数”写成已经证实的发现，就把后续设计提前当成了已知结果。",
+    "limit": "对照支持这个设置中的表现差异。要判断学习式选择能否进一步受益，还应在相同覆盖比例下比较学习式选择与随机选择。相同系数也不保证整个训练轨迹或实际更新量相同。",
+    "ref": "AMSS · 表 1 与方法部分",
+    "checks": [
+      "给了两个含义不同的候选",
+      "分清调节系数控制的对象",
+      "指出删去后续方法仍然成立的判断"
+    ]
+  },
+  {
+    "tab": "独立迁移",
+    "unit": "04 / 换一份没见过的技术报告",
+    "title": "没有论文标题，这次由你选故事。",
+    "source": "新编练习 · 所有设定和数据均为模拟",
+    "facts": [
+      "一套问答系统只能把五篇文档交给回答模型。原系统按单篇相关度依次取前五篇。已有另一套系统会降低与已选文档内容重复的候选分数。本文保留候选库，按问题的两个子要求分别打分，优先填补尚未覆盖的要求。",
+      "在需要两份证据的问题上，至少命中一篇的比例从 90% 到 89%，同时命中两篇的比例从 38% 到 51%。未给逐题变化、最终答题结果或去重系统的对照。"
+    ],
+    "ask": "写一小段，说明前人为什么有效、留下了哪个决定、本文据此改变什么。再写下一个会让你改口的结果。",
+    "hint": "当五篇文档都相关时，为什么仍有可能回答不了问题？“内容各不相同”就一定覆盖这道题所缺的要求吗？",
+    "rival": "如果有人说“这是普通的去重，换个名字而已”，举一个两种规则可能选出不同文档的情形。",
+    "sample": "单篇相关性排序容易找到第一份有用的证据。然而，在需要两份证据的问题上，原系统有 90% 的问题至少找到一份证据，只有 38% 的问题两份都找齐了。留给下一篇文档的位置很有限，我们让它优先补足现有集合尚未回答的要求。",
+    "why": "例如问题需要出生地和毕业学校。两篇文档分别谈出生的城市与所在国家，措辞和内容都不同，却都没有给出学校。普通去重与按需求补全可能作出不同选择。",
+    "limit": "数据展示了从单篇命中到成套命中的区别，尚不能声称实际答题更准、优于去重或确定哪些问题补齐了证据。若普通去重同样有效，保留两种评价目标的区别，收回显式补齐带来额外收益的主张。",
+    "ref": "迁移练习 · 无标准答案",
+    "checks": [
+      "承认已有去重路线的价值",
+      "举出两种规则会有不同选择的例子",
+      "分清任务目标、已有结果和仍待验证的解释"
+    ]
+  }
+];
+
+const get=id=>document.getElementById(id);
+const records=lessons.map(l=>({first:'',revise:'',checks:l.checks.map(()=>false),clue:false,rival:false,shown:false}));
+let active=0;
+const buttons=lessons.map((l,i)=>{
+const t=document.createElement('button'), n=document.createElement('span');
+n.textContent='0'+(i+1);
+t.append(n,l.tab);
+t.onclick=()=>render(i);
+get('tabs').append(t);
+return t;
+});
+function stats(){
+const a=records[active];
+get('count').textContent=Array.from(a.first.trim()).length+' 字符';
+buttons.forEach((el,i)=>el.classList.toggle('written',!!(records[i].first.trim()||records[i].revise.trim())));
+get('state').textContent='已练笔 '+records.filter(r=>r.first.trim()||r.revise.trim()).length+' / '+records.length;
+}
+function toggle(){
+const a=records[active];
+get('rival').hidden=!a.rival;
+get('challenge').textContent=a.rival?'收起质疑':'看审稿人的质疑';
+get('challenge').setAttribute('aria-expanded',a.rival);
+get('compare').hidden=!a.shown;
+get('show').textContent=a.shown?'收起参考 ↑':'展开参考与改写 ↓';
+get('show').setAttribute('aria-expanded',a.shown);
+}
+function render(i){
+active=i;
+const l=lessons[i],a=records[i];
+buttons.forEach((t,j)=>{if(j===i)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+for(const name of ['unit','title','source','ask','hint','ref','sample','why','limit'])get(name).textContent=l[name];
+get('challengeText').textContent=l.rival;
+get('facts').replaceChildren(...l.facts.map(text=>{const p=document.createElement('p');p.textContent=text;return p}));
+get('clue').open=a.clue;
+get('checks').replaceChildren(...l.checks.map((text,k)=>{
+const el=document.createElement('label'),box=document.createElement('input');
+box.type='checkbox';box.checked=a.checks[k];box.onchange=()=>{a.checks[k]=box.checked};el.append(box,text);return el;
+}));
+for(const key of ['first','revise'])get(key).value=a[key];
+get('next').textContent=i===lessons.length-1?'导出练习记录 ↓':'下一题 →';
+toggle();stats();
+}
+for(const key of ['first','revise'])get(key).oninput=()=>{records[active][key]=get(key).value;stats()};
+get('clue').ontoggle=()=>{records[active].clue=get('clue').open};
+get('challenge').onclick=()=>{const a=records[active];a.rival=!a.rival;toggle();if(a.rival)get('rival').scrollIntoView({block:'nearest'})};
+get('show').onclick=()=>{const a=records[active];a.shown=!a.shown;toggle();if(a.shown){get('compareTitle').focus({preventScroll:true});get('compare').scrollIntoView({block:'start'})}};
+function save(){
+const md=['# 把 However 写到位 · 我的练习记录','','$lab-paper-writer 请教我怎样独立找到问题。先看原句和改动，保留写对的一处，指出第一个推理缺口并解释如何修正。先不写论文。',''];
+lessons.forEach((l,i)=>{
+const a=records[i];
+if(!(a.first.trim()||a.revise.trim()||a.checks.some(Boolean)))return;
+md.push('## '+l.unit+' · '+l.title,'',l.source,'',...l.facts,'',l.ask,'','### 我的第一稿','',a.first||'（留空）','','### 我的改写','',a.revise||'（留空）','','### 自查','',...l.checks.map((t,k)=>'- ['+(a.checks[k]?'x':' ')+'] '+t),'');
+});
+if(md.length===4){get('state').textContent='写下第一句后即可导出。';get('first').focus();return}
+const blob=new Blob([md.join('\n')],{type:'text/markdown;charset=utf-8'});
+const url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download='我的论文构思练习.md';document.body.append(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+get('state').textContent='已生成 Markdown 文件';
+}
+get('save').onclick=save;
+get('next').onclick=()=>{if(active===lessons.length-1){save();return}render(active+1);buttons[active].focus({preventScroll:true});get('tabs').scrollIntoView({block:'start'})};
+render(0);
+</script>
+</body></html>

@@ -1,6 +1,6 @@
 # 使用教程
 
-[返回仓库首页](../README.md) · [模板](../project-template/) · [虚构示例](../examples/annotation/) · [阅读完整 Skill](../lab-paper-writer/SKILL.md)
+[返回仓库首页](../README.md) · [模板](../project-template/) · [虚构示例](../examples/annotation/) · [22 篇论文与讲义](../lab-paper-writer/library/README.md) · [阅读完整 Skill](../lab-paper-writer/SKILL.md)
 
 ## 1　安装和检查
 
@@ -16,12 +16,33 @@
 ~/.agents/skills/lab-paper-writer/
 ├── SKILL.md
 ├── agents/openai.yaml
-└── references/
+├── references/
+└── library/
+    ├── index.html
+    ├── guide.md
+    ├── papers/
+    ├── references/
+    └── assets/
 ```
 
 Windows 上 `~` 表示你的用户主目录，通常对应 `%USERPROFILE%`。也可以把目录放进单个项目的 `.agents/skills/`。已有同名版本时先查看内容和位置，尤其要保留个人扩充过的版本。两份同名 Skill 可能会同时出现在选择器中。
 
 打开项目并在输入框键入 `$`，选择 `lab-paper-writer`。若未出现，核对目录层级、名称和文件是否齐全，然后重新启动 Codex。安装路径和调用方式可查 [Codex 官方技能指南](https://learn.chatgpt.com/docs/build-skills)。
+
+**已有旧版时**，先备份原有的 `lab-paper-writer` 文件夹到技能目录外，再把完整新版放在原位置。核对自己的增补内容后按需迁移。看到 `library/index.html` 和 `library/papers/` 后，打开新对话调用 Skill。
+
+### 不安装也能读论文
+
+在线打开[逐篇索引](../lab-paper-writer/library/README.md)，在同一行切换原文和五部分讲义。离线使用时解压完整 Skill 包，保留目录结构，在浏览器打开 `lab-paper-writer/library/index.html`。从标题、方法名或写作问题搜索，按领域筛选，选择某一部分精读。只需要原文时可[单独下载 22 篇 PDF](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/group-papers.zip)。
+
+安装后，正常写作会按任务选读讲义，无需再提供组里的 PDF。要练习某个环节，可以直接指定论文和章节。
+
+```text
+$lab-paper-writer
+请对读 GR-LoRA 和 IntS² 的方法部分。分别指出第一步留下了什么问题，
+哪一句把这个问题交给下一步，公式前后的句子又各自解决了什么疑问。
+最后给我一道改写练习，等我交答案再点评。
+```
 
 ## 2　复制一份空白项目
 
@@ -78,7 +99,7 @@ $lab-paper-writer
 ```text
 $lab-paper-writer
 严格盲测，只允许读取 技术报告.md 和 实验结果/results.csv。
-不联网，不读旧稿、已有分析、答案或其他文件，不全局搜索。
+不联网，不读旧稿、已有分析、答案、内置精读库或其他文件，不全局搜索。
 提交一份独立的中文判断、备选解释和拟议动机实验后停止。
 ```
 
@@ -148,4 +169,4 @@ $lab-paper-writer
 
 ## 7　把生成的论文留在自己的项目里
 
-开源的是写作工具和空白模板。把真实结果、代码、引用库和稿件放在自己的工作目录。分享教学问题时，用虚构数字和匿名文件复现。向 GitHub 提交改进前检查待提交的文件与完整差异，避免把真实材料带入公开历史。
+仓库公开提供写作工具、空白模板和[组内论文精读库](../lab-paper-writer/library/README.md)，材料的使用范围见[许可说明](../lab-paper-writer/library/NOTICE.md)。把真实结果、代码、引用库和稿件放在自己的工作目录。分享教学问题时，用虚构数字和匿名文件复现。向 GitHub 提交改进前检查待提交的文件与完整差异，避免把真实材料带入公开历史。

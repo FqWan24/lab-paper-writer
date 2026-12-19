@@ -2,7 +2,21 @@
 
 **把技术报告写成一篇有明确研究判断的论文。** 面向机器学习研究者的 Codex Skill。用中文讨论研究动机、检验已有分析，主线确认后写英文论文，并逐句解释写作选择。
 
-[使用教程](docs/usage.md) · [项目模板](project-template/) · [在线查看 Skill](lab-paper-writer/SKILL.md) · [虚构练习](examples/annotation/) · [下载](https://github.com/FqWan24/lab-paper-writer/releases/latest) · [MIT](LICENSE)
+[22 篇论文与逐句精读](lab-paper-writer/library/README.md) · [逐篇查看 PDF](lab-paper-writer/library/papers/README.md) · [完整 Skill 与离线精读室](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/lab-paper-writer.zip) · [打包下载 22 篇 PDF](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/group-papers.zip)
+
+[使用教程](docs/usage.md) · [项目模板](project-template/) · [在线查看 Skill](lab-paper-writer/SKILL.md) · [虚构练习](examples/annotation/) · [下载](https://github.com/FqWan24/lab-paper-writer/releases/latest) · [许可与材料说明](lab-paper-writer/library/NOTICE.md)
+
+## 先跟着组里的论文读一遍
+
+从[论文索引](lab-paper-writer/library/README.md)选一篇，点标题读原稿，点同一行的摘要、引言、相关工作、方法或实验读讲义。共 22 篇论文、110 份分章讲义。下载完整包解压后，在浏览器打开 `lab-paper-writer/library/index.html`，可以离线检索、对照图表、练习续写。只想读论文的同学也可以单独下载 PDF 包。
+
+例如，同样是想更早纠正训练偏差，[BSS](lab-paper-writer/library/references/introductions/12.md) 为什么要换样本顺序，[IPRM](lab-paper-writer/library/references/introductions/14.md) 为什么要在同一批样本上重新计算融合结果？读到两篇引言转折处，先各写一句能解释这个选择的话，再对读讲义。也可以让 Skill 带你练。
+
+```text
+$lab-paper-writer
+请对读 BSS 和 IPRM 的引言。先告诉我两篇的共同目标和各自的观察，
+把提出问题的关键句留给我写。等我写完，再逐句讲哪里能把两篇区分开。
+```
 
 ## 已经想过一个故事，但不确定它对不对？
 
@@ -12,7 +26,7 @@
 
 ## 开始使用
 
-**1. 安装一次。** 在 Codex 对话框发送下面这句。已经安装同名私人版的用户可以直接使用项目模板，无需覆盖原有 Skill。
+**1. 安装一次。** 在 Codex 对话框发送下面这句。已装过同名 Skill 时，先看[更新说明](docs/usage.md)，保留自己的改动。
 
 ```text
 请使用 $skill-installer 从 https://github.com/FqWan24/lab-paper-writer/tree/main/lab-paper-writer 安装 lab-paper-writer。
@@ -52,7 +66,7 @@ $lab-paper-writer
 | ③ 写全稿 | 如何把同一个判断贯穿各节？ | 相关工作、方法、实验、结论，回写题目和摘要 |
 | ④ 改稿与练习 | 问题出在研究依据、推理还是表达？ | 定位第一处断点，给出可替换段落和写作依据 |
 
-## 内置写作讲义
+## 通用指南与虚构练习
 
 | 从哪里开始 | 练习内容 |
 |---|---|
@@ -61,8 +75,6 @@ $lab-paper-writer
 | [Method](lab-paper-writer/references/method.md) · [Experiments](lab-paper-writer/references/experiments.md) | 从研究问题引出公式和两个相连的操作，再用有参照的读数回答问题 |
 | [Abstract](lab-paper-writer/references/abstract.md) · [句间节奏](lab-paper-writer/references/style.md) · [逐句改稿](lab-paper-writer/references/revision.md) | 练习压缩篇幅、保留发现、限定结论和解释句间关系 |
 
-## 公开版的范围
+## 许可与材料范围
 
-写法来自对 22 篇英文研究稿件的归纳。公开版包含可独立使用的写作流程、匿名汇总的语言统计和重新创作的教学案例。所有案例数据均为虚构，仅用于练习。仓库不分发原始论文、页面截图、逐篇原文批注、真实实验或未公开稿件。使用者无需下载任何论文库。
-
-本仓库原创内容以 [MIT License](LICENSE) 发布。
+原创写作工具、模板与教学说明采用 [MIT 许可](LICENSE)。论文原文、图表和版面截图保留各自的署名与使用条件，详见[材料使用说明](lab-paper-writer/library/NOTICE.md)。[项目示例](examples/annotation/)中的数字为练习编写。实际研究资料请放在自己的项目目录。
