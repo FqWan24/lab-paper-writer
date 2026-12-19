@@ -1,4 +1,4 @@
 interface:
-  display_name: "Lab Paper Writer · 论文写作与逐句修改"
+  display_name: "Lab Paper Writer · 组内写作与逐句修改"
   short_description: "从技术报告构思英文论文，按指定章节写作，逐句确认并整合修改"
   default_prompt: "$lab-paper-writer 请先独立分析本项目的技术报告、方法和实验，检验已有分析并设计动机实验。先用中文讨论主线，等我确认后再写。"

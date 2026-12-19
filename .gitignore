@@ -5,6 +5,10 @@
 *.key
 *.pdf
 *.webp
+# Include only the reference library distributed with the skill.
+!/lab-paper-writer/references/originals/papers/*.pdf
+!/lab-paper-writer/references/originals/[0-9][0-9]/method-p*.webp
+!/lab-paper-writer/references/originals/[0-9][0-9]/experiments-p*.webp
 *.zip
 *.log
 *.pt

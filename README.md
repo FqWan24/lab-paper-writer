@@ -4,7 +4,9 @@
 
 [安装和排错](docs/usage.md#install) · [写一篇新论文](#workflow) · [只改一句](#edit) · [一轮改一句](docs/usage.md#one-by-one) · [下载 Skill](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/lab-paper-writer.zip) · [下载项目模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-project-template.zip)
 
-写作时，Skill 会从组内论文归纳出的 22 种论证关系中选两种对照，检查句子的信息密度、段落衔接和各节证据。直接提供本项目的材料即可，无需另备论文库。改一句时只改指定范围。
+**一次安装就包含[组内 22 篇论文原稿](lab-paper-writer/references/originals/README.md)、五个章节的原文索引和方法、实验的原版页面。** 只需提供你自己的项目材料。写稿时，Skill 会按当前研究问题和章节选两篇对读，检查前后句如何推进、每句提供了什么信息、实验是否支持前文的判断。改一句时只改指定范围。
+
+安装包约 110 MB，包含全部论文。已有旧版请按[更新步骤](docs/usage.md#upgrade)换成最新版本。
 
 ## 安装一次
 
@@ -105,4 +107,6 @@ $lab-paper-writer
 
 完整操作见[使用教程](docs/usage.md)。其中有引言、相关工作、公式、实验和摘要的针对性指令，以及[如何只写回指定句子](docs/usage.md#apply)。已有同名版本时先看[升级步骤](docs/usage.md#upgrade)。
 
-[MIT 许可](LICENSE)
+## 许可
+
+本仓库原创的 Skill、教程和项目模板采用 [MIT 许可](LICENSE)。论文 PDF、原文摘录和图表保留原有权利声明，详见[论文版本与使用范围](lab-paper-writer/references/originals/NOTICE.md)。
