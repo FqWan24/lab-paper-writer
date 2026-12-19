@@ -4,6 +4,8 @@
 
 [安装和排错](docs/usage.md#install) · [写一篇新论文](#workflow) · [只改一句](#edit) · [一轮改一句](docs/usage.md#one-by-one) · [下载 Skill](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/lab-paper-writer.zip) · [下载项目模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-project-template.zip)
 
+写作时，Skill 会从组内论文归纳出的 22 种论证关系中选两种对照，检查句子的信息密度、段落衔接和各节证据。直接提供本项目的材料即可，无需另备论文库。改一句时只改指定范围。
+
 ## 安装一次
 
 在 **Codex 对话框** 发送下面这条消息。
