@@ -12,6 +12,11 @@ def poppler(path):
     raw = subprocess.check_output(
         ["pdftotext", "-bbox-layout", "-enc", "UTF-8", str(path), "-"]
     )
+    # Some TeX math fonts yield XML 1.0 control bytes in the word text.
+    raw, dropped = re.subn(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b" ", raw)
+    if dropped:
+        print("Ignored invalid control characters in PDF text. Check formulas visually.",
+              file=sys.stderr)
     for page in ET.fromstring(raw).iter():
         if page.tag.rsplit("}", 1)[-1] != "page":
             continue
@@ -36,6 +41,20 @@ def mupdf(path):
                     text = "".join(s["text"] for s in line["spans"])
                     lines.append((*line["bbox"], text.strip()))
             yield lines
+
+
+def extract(path):
+    if shutil.which("pdftotext"):
+        try:
+            # Finish decoding before handing off any page, to avoid duplicates.
+            pages = list(poppler(path))
+        except (ET.ParseError, subprocess.CalledProcessError, OSError, ValueError) as exc:
+            print(f"pdftotext failed ({exc}). Trying PyMuPDF.", file=sys.stderr)
+        else:
+            if pages:
+                return pages
+            print("pdftotext returned no pages. Trying PyMuPDF.", file=sys.stderr)
+    return mupdf(path)
 
 
 # Attached punctuation or a citation should not hide a lone word.
@@ -77,7 +96,6 @@ def main():
         parser.error("PDF file not found")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
-    extract = poppler if shutil.which("pdftotext") else mupdf
     total = 0
     try:
         for n, lines in enumerate(extract(path), start=1):
