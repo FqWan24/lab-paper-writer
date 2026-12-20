@@ -1,6 +1,6 @@
 # Lab Paper Writer 使用教程
 
-[返回首页](../README.md) · [安装](#install) · [写新稿](#workflow) · [只改指定句](#target) · [一轮一句](#one-by-one) · [写回文件](#apply) · [更新](#upgrade)
+[返回首页](../README.md) · [安装](#install) · [已有初稿重构](#rebuild) · [从报告写新稿](#workflow) · [只改指定句](#target) · [一轮一句](#one-by-one) · [写回文件](#apply) · [更新](#upgrade)
 
 <a name="install"></a>
 
@@ -64,7 +64,9 @@ $lab-paper-writer
 
 ## 打开论文项目
 
-**已有稿件**可以直接在 Codex 打开论文所在目录，跳到[只改一句](#target)或[一轮一句](#one-by-one)。只有一段文字也可以直接粘贴。
+**已有稿件，想重新构思**，从[归档 V1](#rebuild)开始。只有初稿也可以做，无须先整理一份新的技术报告。
+
+**只改现有稿件**，可以直接在 Codex 打开论文所在目录，跳到[只改一句](#target)或[一轮一句](#one-by-one)。只有一段文字也可以直接粘贴。
 
 **从报告开始**可以用原有目录，也可以下载[空白项目模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-project-template.zip)，解压后将 `project-template` 改为论文名，在 Codex 中打开这个文件夹。每篇论文用一份副本。
 
@@ -80,6 +82,39 @@ $lab-paper-writer
 只有报告时直接给报告。使用其他文件名时，在消息中写出相对路径。已开工的 LaTeX 工程保留原目录，注明主文件和要改的子文件。研究数据放在自己的项目里，无需上传到本仓库。
 
 已下载仓库并有 Python 3.9 或更高版本时，也可在仓库根目录的终端运行 `python tools/new_project.py ../my-paper`，生成同样的空白模板。目标目录已存在时命令会停止。
+
+<a name="rebuild"></a>
+
+## 已有初稿，保留 V1 后重新构思
+
+**在 Codex 打开原论文项目，先只发下面这一条。** 无需先建目录。也可以把[重构模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-rebuild-template.zip)中的 `论文重构/` 放在原项目下，已有同名目录请保留。
+
+```text
+$lab-paper-writer
+
+请把当前论文初稿整理为 V1，准备在“论文重构/”里重新构思 V2。
+本轮只整理，保留所有原文件，不移动、不覆盖、不删除、不上传。
+
+1. 识别主稿，把稿件、参考文献、图表、样式和必要依赖按原层级复制到
+   “论文重构/旧版存档/V1/”。排除重构目录自身。核对副本，记录入口和缺失项。
+2. 在“论文重构/”内填写“技术报告.md”，只写任务、基线、方法、符号、
+   训练与推断、实验条件、指标、读数和出处。保留反例的原始读数与数值冲突，
+   区分稿件报告值、原始记录和未做实验。缺材料就标待核，不猜测。
+3. 在“方法代码/README.md”和“实验结果/README.md”写事实清单和来源。
+   将旧标题、动机、问题定义、insight、贡献和批注单独存入“已有分析.md”。
+   检查三份事实材料，即使旧观点被结果反驳，也不要在其中复述旧观点。
+   旧结论和读数哪里矛盾，只写入“已有分析.md”。
+4. 预留“研究主线.md”，标为待讨论，并创建“新稿/”。
+   缺目录就创建，已有模板只填空白。已有存档和已填写内容不要覆盖。
+
+最后报告文件位置、冲突和缺失项。不要选故事线，不要写论文。
+```
+
+整理后在原项目**另开新对话**，先发[② 只看事实](../rebuild-template/README.md#independent)，等模型独立提出主线后，再发[③ 对照旧稿](../rebuild-template/README.md#compare)。确认主线后按照[④ 写新版引言](../rebuild-template/README.md#intro)和[⑤ 完成全文](../rebuild-template/README.md#full)继续。只改已写好的句子可直接使用[⑥ 逐句修改](../rebuild-template/README.md#edit)。
+
+[完整流程与项目结构](../rebuild-template/README.md)里也有[换对话继续新版](../rebuild-template/README.md#resume)的指令。第二个对话开始时，先只读技术报告与两份事实清单。若已读旧稿，另开新对话，再从第 ② 条开始。第二个对话中的独立构思和对照旧稿是第一阶段的两轮讨论，在你明确认可主线后才开始写作。
+
+若下载了仓库并已安装 Python 3.9 或更高版本，也可在仓库根目录运行 `python tools/new_project.py --rebuild "../已有论文项目"`。将引号内路径改为原项目根目录。命令只新建空白的 `论文重构/`，目录已存在就停止。接下来仍在 Codex 打开原项目并发上面的整理指令。
 
 <a name="workflow"></a>
 

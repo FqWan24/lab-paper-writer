@@ -30,3 +30,13 @@ Thumbs.db
 !/project-template/实验结果/README.md
 /project-template/方法代码/*
 !/project-template/方法代码/README.md
+
+# Keep working copies outside the published templates.
+/论文重构/
+/rebuild-template/旧版存档/*
+!/rebuild-template/旧版存档/README.md
+/rebuild-template/新稿/
+/rebuild-template/实验结果/*
+!/rebuild-template/实验结果/README.md
+/rebuild-template/方法代码/*
+!/rebuild-template/方法代码/README.md

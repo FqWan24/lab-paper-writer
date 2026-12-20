@@ -2,7 +2,7 @@
 
 在 Codex 里用 `$lab-paper-writer` 从技术报告写英文论文，或直接修改现有稿件。用中文讨论研究主线，确认后再写正文。
 
-[安装和排错](docs/usage.md#install) · [写一篇新论文](#workflow) · [只改一句](#edit) · [一轮改一句](docs/usage.md#one-by-one) · [下载 Skill](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/lab-paper-writer.zip) · [下载项目模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-project-template.zip)
+[安装和排错](docs/usage.md#install) · [已有初稿，重构新版](#rebuild) · [从报告写新稿](#workflow) · [只改一句](#edit) · [一轮改一句](docs/usage.md#one-by-one) · [下载 Skill](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/lab-paper-writer.zip) · [空白项目模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-project-template.zip)
 
 **一次安装就包含[组内 22 篇论文原稿](lab-paper-writer/references/originals/README.md)、五个章节的原文索引和方法、实验的原版页面。** 只需提供你自己的项目材料。写稿时，Skill 会按当前研究问题和章节选两篇对读，检查前后句如何推进、每句提供了什么信息、实验是否支持前文的判断。改一句时只改指定范围。
 
@@ -20,11 +20,41 @@
 
 | 你手头的材料 | 下一步 |
 |---|---|
-| 只有技术报告，或已有方法和实验 | 在 Codex 打开报告所在的文件夹，直接发下面的第一条消息。也可以[下载空白模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-project-template.zip)，解压后填入自己的材料。 |
-| 已经有初稿或导师批注 | 直接[指定句子](#edit)或[逐句处理一段](docs/usage.md#one-by-one)，无需重新构思。 |
+| 只有技术报告，或已有方法和实验 | 在 Codex 打开报告所在的文件夹，直接发[从技术报告写到全文](#workflow)中的第一条。也可以[下载空白模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-project-template.zip)，解压后填入自己的材料。 |
+| 已有初稿，准备重选卖点、重写整篇 | [从归档旧稿开始](#rebuild) · [完整指令与目录说明](rebuild-template/README.md) · [下载初稿重构模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-rebuild-template.zip) |
+| 已有初稿，只改句子或处理导师批注 | 直接[指定句子](#edit)或[逐句处理一段](docs/usage.md#one-by-one)，无需重新构思。 |
 | 上次已经定好主线 | 在原对话发第二条或第三条。新对话请附上已确认主线、当前稿件和本次要改的范围。 |
 
 把稿件留在自己的项目目录。只写文件名时，请确保已在 Codex 打开对应的项目。
+
+<a name="rebuild"></a>
+
+## 已有初稿，保留 V1 后重新构思
+
+**在 Codex 打开原论文项目，先只发下面这一条。** 无需先建目录。也可以把[重构模板](https://github.com/FqWan24/lab-paper-writer/releases/latest/download/paper-rebuild-template.zip)中的 `论文重构/` 放在原项目下，已有同名目录请保留。
+
+```text
+$lab-paper-writer
+
+请把当前论文初稿整理为 V1，准备在“论文重构/”里重新构思 V2。
+本轮只整理，保留所有原文件，不移动、不覆盖、不删除、不上传。
+
+1. 识别主稿，把稿件、参考文献、图表、样式和必要依赖按原层级复制到
+   “论文重构/旧版存档/V1/”。排除重构目录自身。核对副本，记录入口和缺失项。
+2. 在“论文重构/”内填写“技术报告.md”，只写任务、基线、方法、符号、
+   训练与推断、实验条件、指标、读数和出处。保留反例的原始读数与数值冲突，
+   区分稿件报告值、原始记录和未做实验。缺材料就标待核，不猜测。
+3. 在“方法代码/README.md”和“实验结果/README.md”写事实清单和来源。
+   将旧标题、动机、问题定义、insight、贡献和批注单独存入“已有分析.md”。
+   检查三份事实材料，即使旧观点被结果反驳，也不要在其中复述旧观点。
+   旧结论和读数哪里矛盾，只写入“已有分析.md”。
+4. 预留“研究主线.md”，标为待讨论，并创建“新稿/”。
+   缺目录就创建，已有模板只填空白。已有存档和已填写内容不要覆盖。
+
+最后报告文件位置、冲突和缺失项。不要选故事线，不要写论文。
+```
+
+整理后在原项目**另开新对话**，先发[② 只看事实](rebuild-template/README.md#independent)，等模型独立提出主线后，再发[③ 对照旧稿](rebuild-template/README.md#compare)。确认主线后按照[④ 写新版引言](rebuild-template/README.md#intro)和[⑤ 完成全文](rebuild-template/README.md#full)继续。只改已写好的句子可直接使用[⑥ 逐句修改](rebuild-template/README.md#edit)。
 
 <a name="workflow"></a>
 

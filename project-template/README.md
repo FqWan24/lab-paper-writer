@@ -1,6 +1,6 @@
 # 我的论文项目
 
-首次使用先[安装 Skill](https://github.com/FqWan24/lab-paper-writer/blob/main/docs/usage.md#install)。在 Codex 打开这个文件夹。只有初稿时可直接跳到[逐句修改](#edit)。
+首次使用先[安装 Skill](https://github.com/FqWan24/lab-paper-writer/blob/main/docs/usage.md#install)。在 Codex 打开这个文件夹。已有初稿，想重选主线时按[保留 V1 并写 V2 的流程](https://github.com/FqWan24/lab-paper-writer/blob/main/rebuild-template/README.md)操作。只改原文可跳到[逐句修改](#edit)。
 
 - 用自己的报告替换[技术报告](技术报告.md)，或直接告诉 Skill 文件名。
 - 把可核实的表图放入[实验结果](实验结果/README.md)，注明[方法代码](方法代码/README.md)的入口。
