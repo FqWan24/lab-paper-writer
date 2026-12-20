@@ -126,6 +126,14 @@ $lab-paper-writer
 未能编译或有项目未检查时，说明具体原因。
 ```
 
+**准备换对话时，可再发一条。** 上一步只允许修改 `新稿/`，所以外层的 `研究主线.md` 可能还停在“等待审阅引言”。如果准备接着改全文，先同步进度，避免下次从头写。
+
+```text
+全文已写好，请只更新 论文重构/研究主线.md 的当前进度和下一步。
+记下新版主文件、已完成的章节及待核项，保留已确认主线和历史讨论。
+不要改稿件。
+```
+
 </details>
 
 [完整流程和目录结构](rebuild-template/README.md) · [独立构思](rebuild-template/README.md#independent) · [对照旧稿](rebuild-template/README.md#compare) · [写新版引言](rebuild-template/README.md#intro) · [完成全文](rebuild-template/README.md#full) · [逐句修改 V2](rebuild-template/README.md#edit) · [换对话继续 V2](rebuild-template/README.md#resume)
