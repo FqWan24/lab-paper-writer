@@ -1,6 +1,6 @@
 # Lab Paper Writer 使用教程
 
-[返回首页](../README.md) · [安装](#install) · [已有初稿重构](#rebuild) · [从报告写新稿](#workflow) · [只改指定句](#target) · [一轮一句](#one-by-one) · [写回文件](#apply) · [更新](#upgrade)
+[返回首页](../README.md) · [安装](#install) · [已有初稿重构](#rebuild) · [从报告写新稿](#workflow) · [只改指定句](#target) · [整段改写](#prose) · [一轮一句](#one-by-one) · [写回文件](#apply) · [更新](#upgrade)
 
 <a name="install"></a>
 
@@ -281,6 +281,42 @@ $lab-paper-writer
 | 摘要需要缩短 | 只合并摘要中重复的背景句，保留核心发现和结果条件，报告修改后的词数。 |
 
 如果想一次看完全部修改，可以说“对整段一次性逐句列出原句、改句和理由，最后给完整段落，无需逐句等待”。
+
+<a name="prose"></a>
+
+## 想一次整理写得太散的段落
+
+主线已确定时，标明章节和允许调整的范围。可以贴几个相邻段，也可以给出文件和起止句。
+
+```text
+$lab-paper-writer
+主线已经确定。只重写下面的英文片段，允许在片段内合句、拆句和调整分段。
+按组内同一章节的原段安排信息。同一次比较只交代一次，保留解释读数所需的条件。
+让前一句的发现引出下一句的决定，别把每条操作写成一个段落。
+保留数值、引用、符号和结论范围。只给修订好的连续英文，先不改文件。
+【章节名和原文】
+```
+
+例如，以下模拟的实验分析将一次比较拆得太细。
+
+> We fixed the recall at 90%. We compared the two filters. The baseline rejected 12% of the valid inputs. Our filter rejected 8%. The rejection rate was unchanged for inputs with missing features. It was 14% for both filters.
+
+可以改成一个自然段。
+
+> At 90% recall, our filter reduced the rejection rate for valid inputs from 12% to 8% relative to the baseline. For inputs with missing features, however, both filters rejected 14%.
+
+前四句共用一个比较条件，合成一句就能交代结果。第二句单独写例外，保留了总体数字看不出的限制。如果只允许改前四句，就在指令里写明“后两句仅供衔接”，避免改动整段。
+
+已有英文源文件时，也可以请 Skill 用内置的 [check_prose.py](../lab-paper-writer/scripts/check_prose.py) 找到需要复读的位置。它只读指定的 Markdown、LaTeX 或纯文本文件。请给出实际章节文件，脚本不会自动展开主文件引用的其他章节。
+
+```text
+$lab-paper-writer
+检查【相对文件路径】的英文句子和分段。结合上下文判断哪些短句可以合并，
+哪些长句混入了新的比较，哪些段落其实在回答同一个问题。
+只列最影响理解的三处，给出原文、替换稿和理由。不要修改文件。
+```
+
+词数与段数只用于定位。复读时可以保留有力的短句、必要的反例和逻辑清楚的长句。单词独占一行需要在编译后的 PDF 上另查。
 
 <a name="one-by-one"></a>
 
