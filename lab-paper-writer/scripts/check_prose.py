@@ -24,6 +24,27 @@ ANNOUNCE = re.compile(
     r"(?:demonstrat|show|validat|confirm)(?:es?|s|ing)? the effectiveness of)\b", re.I)
 
 
+# These details often belong in the protocol. A number can also define the
+# hypothesis, so only ask for review in the opening sections.
+SETUP = re.compile(
+    r"\b(?:\d[\d,]*(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|"
+    r"twenty|thirty|forty|fifty|hundred|thousand)[ -]+"
+    r"(?:(?:old|new|known|unknown|unseen|base|training|test|validation|labeled|random|"
+    r"equally|represented|initial|additional|easier|harder|distinct)[ -]+){0,3}"
+    r"(?:class(?:es)?|categor(?:y|ies)|tasks?|epochs?|iterations?|seeds?|runs?|"
+    r"slots?|exemplars?|samples?|images?|examples?|instances?)\b|"
+    r"\b(?:batch size|learning rate|random seed|buffer size|image resolution)"
+    r"(?:\s+(?:of|is|was|to|at|set))*\s*[:=]?\s*\d", re.I)
+
+
+def review_setting(sentence):
+    match = SETUP.search(sentence)
+    if not match:
+        return None
+    return (f"“{match[0]}” 若只交代实验配置，移到实验或图注。"
+            "若它定义干预、比较范围或必要分母，则保留。")
+
+
 def keep_lines(m):
     return "\n" * m.group().count("\n")
 
@@ -40,6 +61,9 @@ def clean(text):
     text = re.sub(r"\\(?:[a-zA-Z]*cite[a-zA-Z]*|label)\*?(?:\[[^\]]*\])*\{[^{}]*\}", "", text)
     text = re.sub(r"\\(?:[cC]ref|[eE]qref|[aA]utoref|ref|pageref)\{[^{}]*\}", "REF", text)
     text = re.sub(r"\[[\d,\s–-]+\]|\([^()]*\b(?:19|20)\d\d[a-z]?\b[^()]*\)", " ", text)
+    # Retain literal counts in math mode so "$20$ classes" is reviewable.
+    text = re.sub(r"(?<!\\)\$\s*([\d,]+)\s*\$|\\\(\s*([\d,]+)\s*\\\)",
+                  lambda m: m[1] or m[2], text)
     text = re.sub(r"\\\(.*?\\\)|(?<!\\)\$.+?(?<!\\)\$", " SYMBOL ", text)
     text = re.sub(r"\\(?:textbf|textit|emph|underline|mathrm)\{([^{}]+)\}", r"\1", text)
     text = re.sub(r"\\(?:noindent|smallskip|medskip|bigskip|vspace\*?\{[^}]*\})", "", text)
@@ -145,6 +169,11 @@ def report(raw, section="Text"):
             notes.append(f"{key} 识别到{n}段。完整章节的组内默认写法为{expected}段，片段或指定模板另议。")
     for i, (label, num, txt) in enumerate(data, 1):
         sizes, hints = diagnose(txt)
+        if label.casefold() in ("introduction", "intro", "abstract"):
+            for j, s in enumerate(sentences(txt), 1):
+                note = review_setting(s)
+                if note:
+                    hints.append(f"S{j} {note}")
         if sizes:
             notes.append(f"{label} · P{i} · L{num} · {len(sizes)}句 · 约{sum(sizes)}词 · 句长中位数{statistics.median(sizes):g}")
             notes.extend("  "+s for s in hints)

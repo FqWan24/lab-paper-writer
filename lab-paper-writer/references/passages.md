@@ -43,7 +43,7 @@
 
 > Multi-view classification combines observations from different sources to predict a common class label. Averaging the predictions of individual views gives each view the same weight, but the total weight of a source then depends on how many views it supplies. In a controlled comparison, duplicating views from one source changed the predicted class without adding evidence. We therefore average the class probabilities within each source and give the two resulting distributions equal weight. Repeating all views of any one source leaves its mean unchanged and thus preserves the final prediction. In a simulated evaluation with unequal numbers of views, this rule improved accuracy from 76.2% to 80.1% over averaging all views directly. The two rules gave identical predictions when both sources supplied the same number of views.
 
-第二句把前人想保住的性质和实际改变的量放在一起。下一句只讲重复这项干预会怎样影响预测。摘要把计算压成一句，紧接着交代它的关键性质。诊断集的样本数与重复次数留给引言。
+第二句把前人想保住的性质和实际改变的量放在一起。下一句只讲重复这项干预会怎样影响预测。摘要把计算压成一句，紧接着交代它的关键性质。诊断集的样本数与重复次数用于复现。下文引言保留“重复已有观测”这个干预，图注说明如何重复。详见[引言的证据取舍](intro-evidence.md)。
 
 ### 引言
 
@@ -53,11 +53,13 @@
 >
 > We consider two ways to combine class predictions when the reliability of each source is unknown. Selecting the most confident view retains a single prediction and discards the evidence provided by the remaining views. Averaging the class probabilities across all views incorporates this evidence without requiring a separate estimate of source reliability. Each view then contributes equally to the final prediction.
 >
-> However, equal weights for individual views give a source with more views a larger share of the prediction, even when the additional views are exact copies. Figure 1 illustrates this effect on a simulated validation set in which two sources each provide one view per instance. We kept the classifier fixed and repeated the first view until it appeared four times. Its share of the average rose from one half to four fifths, changing the predicted class for 83 of the 500 instances. Since the copies contain no additional information, their number alone should not determine how much a source contributes.
+> However, equal weights for individual views give a source with more views a larger share of the prediction, even when the additional views are exact copies. In a simulated validation experiment, simply duplicating a view increased its source’s weight enough to change the predicted class for some inputs (Figure 1). The extra copies supplied no new evidence to the fixed classifier. Uniformly replicating a source’s observations should therefore leave its contribution to the decision unchanged.
 >
 > We therefore assign equal weight to each source while retaining all of its views. We first average the class probabilities within each source to obtain a single distribution that is invariant to uniform replication of its views. Averaging these distributions gives both sources the same weight regardless of how many views each supplies. On an independent simulated test set with unequal numbers of views, this change improved classification accuracy from 76.2% to 80.1% using the same classifier. With equal numbers of views, the two averaging rules produced identical predictions.
 
-第二段停在 “each view”，第三段转到 “a source”。图中先讲权重由多少变成多少，再讲预测翻转。没有标注支持时，改变类别不能写成分错。第四段让 “each source” 接手，读者能看见两次求均值各解决哪部分。最终测试只报独立验证支撑的范围。
+第二段停在 “each view”，第三段转到 “a source”。把权重变化和预测翻转放在一起，再点明证据没有改变。翻转不等于分错。第四段让 “each source” 接手，读者能看见两次求均值各解决哪部分。最终测试只报独立验证支撑的范围。
+
+若另写图注，可交代图里怎么读，例如 “Each source initially supplied one view. Repeating the first view until it appeared four times raised its source’s weight from one half to four fifths.” 若要报告翻转比例，实验段可补 “The predicted class changed for 83 of the 500 validation instances.” 这两句不在引言再写一遍。若主张本身就是翻转率的大小，就把分子与分母一起移回判断旁边。
 
 ### 相关工作
 
